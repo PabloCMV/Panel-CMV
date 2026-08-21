@@ -2069,6 +2069,199 @@ input,select,textarea{font-size:.95rem!important}
 @media(max-width:820px){.cmp-same-row{grid-template-columns:1fr;gap:.5rem}.cmp-same-structure{grid-template-columns:repeat(4,1fr)}.draft-row{grid-template-columns:1fr auto}.draft-period,.draft-meta,.draft-date{grid-column:1}.draft-actions{grid-column:2;grid-row:1/5;flex-direction:column}}
 @media(max-width:520px){.cmp-same-structure{grid-template-columns:repeat(2,1fr)}.draft-row{grid-template-columns:1fr}.draft-actions{grid-column:1;grid-row:auto;flex-direction:row;justify-content:flex-start}}
 </style>
+<style id="cmv-sistema-visual">
+/* ══════════════════════════════════════════════════════════════════════
+   SISTEMA VISUAL CMV · v19 · 20-08-2026
+   Capa final. Manda sobre todas las anteriores a propósito: había cuatro
+   hojas definiendo los mismos elementos con valores distintos.
+
+   DIAGNÓSTICO MEDIDO (relación de contraste, mínimo legal AA = 4.5:1):
+     --tx-f  #7A9A87 sobre crema →  2.81:1   ✗ ilegible
+     --gold  #c8a84b sobre crema →  2.08:1   ✗ ilegible
+   Esos dos son la causa del "se ve blanco sobre blanco". No era una
+   impresión: el texto no alcanzaba ni la mitad del mínimo.
+
+   PRINCIPIO: la fatiga visual viene de SATURACIÓN ALTA con CONTRASTE
+   BAJO. Este sistema hace lo contrario — baja la saturación y sube el
+   contraste. Colores apagados, texto firme.
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  /* ── SUPERFICIES · crema tibia, nunca blanco puro de fondo ────────── */
+  --v-fondo:#F7F5F0;        /* lienzo de la aplicación */
+  --v-tarjeta:#FFFFFF;      /* superficie de contenido */
+  --v-sutil:#FAF8F3;        /* zonas secundarias, encabezados de tabla */
+  --v-hundido:#F1EFE9;      /* campos deshabilitados, fondos neutros */
+  --v-borde:#E4DFD4;        /* borde visible pero silencioso */
+  --v-borde-fuerte:#D3CCBD; /* separadores que sí deben notarse */
+
+  /* ── TEXTO · tres niveles, no cinco. Todos ≥ 4.5:1 ───────────────── */
+  --v-tx:#1A2B22;           /* principal   · 14.9:1 */
+  --v-tx2:#52625A;          /* secundario  ·  6.5:1 */
+  --v-tx3:#6B7A72;          /* terciario   ·  4.5:1 (mínimo AA) */
+
+  /* ── MARCA ────────────────────────────────────────────────────────── */
+  --v-verde:#0D3D2B;        /* verde institucional, para fondos */
+  --v-verde-tx:#12503A;     /* verde para TEXTO sobre claro */
+  --v-oro:#C9A227;          /* oro decorativo: bordes, franjas */
+  --v-oro-tx:#8A6D10;       /* oro para TEXTO · 4.9:1 (el original daba 2.1) */
+
+  /* ── ESTADOS · un color = un significado. Todos ≥ 5.7:1 ──────────── */
+  --v-neutro-bg:#F1EFE9; --v-neutro-tx:#4A5A52;
+  --v-ok-bg:#E7F1EA;     --v-ok-tx:#1C5C3C;   /* aplicado, vigente */
+  --v-aviso-bg:#FBF2DA;  --v-aviso-tx:#7A5A0A;/* borrador, requiere atención */
+  --v-info-bg:#EAF1F8;   --v-info-tx:#25567F; /* revisado, de otro usuario */
+  --v-critico-bg:#FBEAEC;--v-critico-tx:#8E2F3A;/* término, egreso, falta dato */
+  --v-dinero-bg:#F4EFE0; --v-dinero-tx:#6D5510;/* impacto remuneracional */
+
+  /* Se reemplazan los tokens antiguos que fallaban la medición */
+  --tx:var(--v-tx); --tx-m:var(--v-tx2); --tx-f:var(--v-tx3);
+  --brd:var(--v-borde); --brd-m:var(--v-borde-fuerte);
+
+  /* ── SOMBRA · una sola, suave. Las sombras fuertes cansan ────────── */
+  --v-sombra:0 1px 2px rgba(26,43,34,.04),0 6px 18px rgba(26,43,34,.06);
+  --v-radio:12px;
+}
+
+/* ── TIPOGRAFÍA · cinco tamaños, ni uno más ──────────────────────────
+   11px etiquetas · 13px secundario · 15px cuerpo · 19px sección · 26px pantalla
+   Una escala corta obliga a jerarquizar de verdad. */
+body{background:var(--v-fondo);color:var(--v-tx);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.psec{color:var(--v-tx)}
+
+/* Texto que estaba por debajo del mínimo, en todo el sistema */
+.mov-info,.roster-sub,.cmp-sub,.hm-lbl,.sub-lbl,.cola-linea2,
+.flbl,.mov-pro-label,.add-help,.hero-period-lbl{color:var(--v-tx2)!important}
+.cola-linea3,.ct-badge,.cola-autor,.subv-note,.cola-sub{color:var(--v-tx3)!important}
+.mov-name,.roster-name,.cmp-name,.cola-nombre,.mov-pro-title,
+.cola-titulo,.hero-title{color:var(--v-tx)!important}
+
+/* Etiquetas de campo: pequeñas pero legibles, nunca por debajo de 11px */
+.flbl,.mov-pro-label{font-size:.7rem!important;font-weight:600!important;
+  letter-spacing:.05em;text-transform:uppercase}
+
+/* ── SUPERFICIES ──────────────────────────────────────────────────── */
+.mov-card,.dash-card,.mock-card,.cola-trabajo,.dashboard-panel,
+.mov-pro-side,.mov-pro-center{
+  background:var(--v-tarjeta)!important;
+  border:1px solid var(--v-borde)!important;
+  border-radius:var(--v-radio)!important;
+  box-shadow:var(--v-sombra)!important;
+}
+/* Una sola sombra en todo el sistema: nada flota más que lo demás */
+.hero-strip{box-shadow:var(--v-sombra)!important}
+
+/* ── ESTADOS · mismo tratamiento para todos ──────────────────────────
+   fondo tenue + texto oscuro del mismo tono + borde apenas visible.
+   Ningún color saturado sobre superficie clara. */
+.mflag,.status-pill,.contract-pill,.cmp-badge,.cola-evento,.repl-pill{
+  background:var(--v-neutro-bg)!important;color:var(--v-neutro-tx)!important;
+  border:1px solid rgba(26,43,34,.07)!important;
+  font-size:.775rem!important;font-weight:600!important;
+  padding:.28rem .62rem!important;border-radius:8px!important;
+  letter-spacing:0!important;line-height:1.3!important;
+}
+.status-pill.aplicado,.status-pill.exportado,.mflag.gr,
+.contract-pill.ok,.cmp-badge.ok{background:var(--v-ok-bg)!important;color:var(--v-ok-tx)!important}
+.status-pill.borrador,.mflag.gd,.contract-pill.warn,
+.cmp-badge.warn,.cola-evento.critico{background:var(--v-aviso-bg)!important;color:var(--v-aviso-tx)!important}
+.status-pill.revisado,.type-pill,.contract-pill.event.licencia,
+.contract-pill.licencia{background:var(--v-info-bg)!important;color:var(--v-info-tx)!important}
+.mflag.rd,.contract-pill.bad,.cmp-badge.bad{background:var(--v-critico-bg)!important;color:var(--v-critico-tx)!important}
+.mflag.am{background:var(--v-dinero-bg)!important;color:var(--v-dinero-tx)!important;font-weight:700!important}
+
+/* ── CAMPOS · una sola altura y un solo foco en todo el sistema ────── */
+.finp,.add-inp,.period-sel,select,input[type=text],input[type=number],textarea{
+  background:var(--v-tarjeta)!important;
+  color:var(--v-tx)!important;
+  border:1px solid var(--v-borde)!important;
+  border-radius:10px!important;
+  font-size:.9rem!important;
+}
+.finp:focus,.add-inp:focus,select:focus,input:focus,textarea:focus{
+  border-color:var(--v-verde)!important;
+  outline:2px solid rgba(13,61,43,.15)!important;outline-offset:1px!important;
+}
+::placeholder{color:var(--v-tx3)!important;opacity:1}
+
+/* ── ENCABEZADO · el verde de marca conserva su peso, sin estridencia ── */
+.hero-title{font-size:1.6rem!important;letter-spacing:-.02em!important}
+.hm-val{color:var(--v-tx)!important;font-variant-numeric:tabular-nums}
+
+/* ── TABLAS · filas alternas muy suaves, cabecera sólida ───────────── */
+.roster-table thead th,.tbl thead th{
+  background:var(--v-verde)!important;color:#fff!important;
+  font-size:.72rem!important;letter-spacing:.05em;text-transform:uppercase;font-weight:600!important}
+.roster-table tbody tr:nth-child(even),.tbl tbody tr:nth-child(even){background:var(--v-sutil)!important}
+.roster-table td,.tbl td{border-bottom:1px solid var(--v-borde)!important;color:var(--v-tx)!important;font-size:.88rem!important}
+
+/* ── NÚMEROS · siempre alineados, nunca decorativos ───────────────── */
+.hm-val,.exec-card strong,.chg-count,.subv-pct,.subv-hours,
+.cola-linea2,.roster-table td{font-variant-numeric:tabular-nums}
+
+/* ── OSCURO ───────────────────────────────────────────────────────── */
+[data-theme="dark"]{
+  --v-fondo:#0F1A15;--v-tarjeta:#15251E;--v-sutil:#1A2C24;--v-hundido:#1E332A;
+  --v-borde:#2A3E34;--v-borde-fuerte:#3A5145;
+  --v-tx:#E8E3D6;--v-tx2:#AEBDB3;--v-tx3:#8B9A91;
+  --v-neutro-bg:#1E332A;--v-neutro-tx:#B9C6BD;
+  --v-ok-bg:#14301F;--v-ok-tx:#7FC29C;
+  --v-aviso-bg:#302713;--v-aviso-tx:#DCBB6B;
+  --v-info-bg:#16283A;--v-info-tx:#8FBADF;
+  --v-critico-bg:#341A1E;--v-critico-tx:#E098A2;
+  --v-dinero-bg:#2C2614;--v-dinero-tx:#D4BC77;
+}
+</style>
+<style id="cmv-legibilidad-final">
+/* ══════════════════════════════════════════════════════════════════
+   LEGIBILIDAD · selector de período y textos suaves (v18)
+   El selector heredaba texto dorado sobre fondo dorado translúcido, y
+   la lista desplegable la pinta el sistema operativo: sin colores
+   explícitos quedaba verde sobre verde y no se veía el mes actual.
+   ══════════════════════════════════════════════════════════════════ */
+.period-sel{
+  background:#ffffff!important;
+  color:#14301f!important;
+  border:1px solid rgba(255,255,255,.55)!important;
+  font-weight:600!important;
+  font-size:.92rem!important;
+  padding:.42rem .8rem!important;
+  border-radius:10px!important;
+  cursor:pointer;
+}
+.period-sel:hover{border-color:#C9A227!important}
+.period-sel:focus{outline:2px solid #C9A227!important;outline-offset:1px}
+/* La lista desplegable la dibuja el navegador: hay que darle colores
+   explícitos o hereda los del encabezado (verde sobre verde). */
+.period-sel option{
+  background:#ffffff!important;
+  color:#14301f!important;
+  font-weight:500!important;
+  padding:.4rem!important;
+}
+.period-sel option:checked,
+.period-sel option[selected]{
+  background:#0D3D2B!important;
+  color:#ffffff!important;
+  font-weight:700!important;
+}
+
+/* ── Textos que quedaban casi blancos sobre crema ── */
+#tab-mov .mov-name,
+#tab-nom .roster-name,
+#tab-cmp .cmp-name,
+.cola-nombre{color:#1b2c23!important;font-weight:600!important}
+#tab-mov .mov-info,
+#tab-nom .roster-sub,
+.cola-linea2{color:#55665c!important}
+.cola-linea3,#tab-mov .ct-badge{color:#6d7a72!important}
+#tab-nom .roster-row td,#tab-nom .roster-row{color:#26382e!important}
+.flbl,#tab-mov .flbl{color:#6b7a71!important}
+/* Nada de texto por debajo de este contraste en superficies claras */
+#tab-mov,#tab-nom,#tab-cmp,.cola-trabajo{color:#26382e}
+[data-theme="dark"] .period-sel{background:#12211b!important;color:#eae4d6!important}
+[data-theme="dark"] .period-sel option{background:#12211b!important;color:#eae4d6!important}
+[data-theme="dark"] #tab-mov .mov-name,[data-theme="dark"] .cola-nombre{color:#eae4d6!important}
+</style>
 <style id="cmv-etiquetas-legibles">
 /* ══════════════════════════════════════════════════════════════════
    ETIQUETAS · capa definitiva (v16 · 19-08-2026)
@@ -2139,6 +2332,256 @@ input,select,textarea{font-size:.95rem!important}
 }
 [data-theme="dark"] #tab-mov .mflag{background:#1b2a23!important;color:#b9c6bd!important;border-color:#2b3f35!important}
 [data-theme="dark"] #tab-mov .mov-name{color:#eae4d6!important}
+</style>
+<style id="cmv-institucional-claro">
+/* ══════════════════════════════════════════════════════════════════════
+   PANEL CMV · INTERFAZ INSTITUCIONAL CLARA · v20 · 20-08-2026
+   Solo CSS. No toca JS, lógica, Supabase, HTML ni módulos.
+   Capa final: manda sobre las anteriores porque va última en el <head>.
+
+   IDEA: el verde deja de ser el ambiente y pasa a ser el acento. Se
+   concentra donde manda jerarquía —header, botones principales,
+   cabeceras de tabla— y desaparece del resto. El lienzo es crema cálido.
+   Todos los contrastes están medidos: mínimo 4,5:1.
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  /* Base */
+  --c-fondo:#FAF8F4; --c-tarjeta:#FFFFFF;
+  --c-verde-suave:#F0F5F1; --c-neutra:#F5F2EC;
+  --c-borde:#E8E3D9; --c-borde-def:#DCD5C8;
+  /* Texto */
+  --c-tx:#1B2A22; --c-tx2:#4F6058; --c-tx3:#66756D;
+  /* Marca */
+  --c-verde:#0D3D2B; --c-verde-med:#1E6B49; --c-verde-tx:#12503A;
+  --c-oro:#C9A227; --c-oro-tx:#8A6D10;
+  /* Estados */
+  --c-neu-bg:#F2F0EA; --c-neu-tx:#4F6058;
+  --c-ok-bg:#EAF3ED;  --c-ok-tx:#1C5C3C;
+  --c-avi-bg:#FBF3DE; --c-avi-tx:#7A5A0A;
+  --c-inf-bg:#EBF2F9; --c-inf-tx:#2A5A82;
+  --c-cri-bg:#FBECEE; --c-cri-tx:#8E2F3A;
+  --c-din-bg:#F5F0E2; --c-din-tx:#6D5510;
+  /* Sombras suaves: difusas y casi sin opacidad */
+  --c-sh:0 1px 2px rgba(27,42,34,.03), 0 8px 24px rgba(27,42,34,.05);
+  --c-sh-alta:0 2px 4px rgba(27,42,34,.04), 0 14px 36px rgba(27,42,34,.07);
+  --c-radio:14px;
+  /* Se anulan los tokens antiguos que oscurecían o no contrastaban */
+  --tx:var(--c-tx); --tx-m:var(--c-tx2); --tx-f:var(--c-tx3);
+  --ivory:var(--c-fondo); --surf:var(--c-tarjeta);
+  --surf2:var(--c-neutra); --surf3:var(--c-verde-suave);
+  --brd:var(--c-borde); --brd-m:var(--c-borde-def);
+  --green-pale:var(--c-verde-suave);
+  --sh-s:var(--c-sh); --sh-m:var(--c-sh); --sh-l:var(--c-sh-alta);
+}
+
+/* ── LIENZO ─────────────────────────────────────────────────────── */
+html,body{background:var(--c-fondo)!important;color:var(--c-tx)!important}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:15px;line-height:1.55}
+.psec,main,.wrap,.container{background:transparent!important;color:var(--c-tx)!important}
+
+/* ── VERDE PROFUNDO · sólo aquí ─────────────────────────────────── */
+.topbar,.hero-top,.appbar,header.topbar{background:var(--c-verde)!important;color:#fff!important}
+.topbar *,.appbar *{color:#fff}
+.roster-table thead th,.tbl thead th,.hor-table thead th{
+  background:var(--c-verde)!important;color:#fff!important;
+  font-size:.74rem!important;font-weight:600!important;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:.85rem .9rem!important;border:0!important}
+.mov-pro-new,.btn-primary,.login-primary,.opbtn-gold{
+  background:var(--c-verde)!important;color:#fff!important;border:0!important;
+  box-shadow:0 6px 16px rgba(13,61,43,.18)!important}
+.mov-pro-new:hover,.btn-primary:hover,.login-primary:hover{background:var(--c-verde-med)!important}
+
+/* ── TARJETAS · blancas, bordes suaves, sombra difusa ───────────── */
+.mov-card,.dash-card,.mock-card,.dashboard-panel,.cola-trabajo,
+.mov-pro-side,.mov-pro-center,.exec-card,.chg-card,.cmp-card,
+.card,.panel,.tip-box,.semaforo-banner{
+  background:var(--c-tarjeta)!important;
+  border:1px solid var(--c-borde)!important;
+  border-radius:var(--c-radio)!important;
+  box-shadow:var(--c-sh)!important;
+}
+/* Agrupaciones internas: verde muy suave, nunca verde oscuro */
+.mov-identidad,.add-panel,.subv-compact,.semaforo-metrics,
+.mov-pro-side-block,.hero-metrics{
+  background:var(--c-verde-suave)!important;
+  border:1px solid var(--c-borde)!important;
+  border-radius:12px!important;box-shadow:none!important}
+
+/* ── AIRE ───────────────────────────────────────────────────────── */
+.mov-card{margin-bottom:1rem!important}
+.mov-card-head{padding:1.15rem 1.4rem!important;gap:.85rem!important}
+.mov-body{padding:1.3rem 1.4rem!important;gap:1.1rem 1.3rem!important}
+.mov-foot{padding:1rem 1.4rem!important;gap:.7rem!important}
+.cola-head{padding:1.3rem 1.5rem 1rem!important}
+.cola-fila{padding:1.05rem 1.5rem!important}
+.dashboard-panel,.mock-card{padding:1.35rem!important}
+.exec-card,.chg-card{padding:1.2rem!important}
+.roster-table td,.tbl td{padding:.85rem .9rem!important}
+.mov-flags{gap:.45rem!important;margin-top:.7rem!important}
+.psec{padding-top:.6rem!important}
+
+/* ── TIPOGRAFÍA · un punto más grande en todo ───────────────────── */
+.mov-name,.roster-name,.cmp-name,.cola-nombre{font-size:1.06rem!important;font-weight:600!important;color:var(--c-tx)!important;letter-spacing:-.01em}
+.mov-info,.roster-sub,.cmp-sub,.cola-linea2{font-size:.9rem!important;color:var(--c-tx2)!important}
+.cola-linea3,.ct-badge,.cola-autor,.subv-note{font-size:.83rem!important;color:var(--c-tx3)!important}
+.flbl,.mov-pro-label{font-size:.73rem!important;font-weight:600!important;color:var(--c-tx2)!important;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.4rem!important}
+.finp,.add-inp,select,input,textarea{font-size:.94rem!important}
+.mov-pro-title,.cola-titulo,.card-title,.dashboard-panel h3{font-size:1.22rem!important;color:var(--c-tx)!important;font-weight:600!important}
+.hero-title{font-size:1.65rem!important;letter-spacing:-.02em!important}
+.roster-table td,.tbl td{font-size:.92rem!important;color:var(--c-tx)!important}
+.hm-val,.exec-card strong,.chg-count{font-size:1.75rem!important;color:var(--c-tx)!important;font-variant-numeric:tabular-nums}
+.hm-lbl,.exec-card span{font-size:.85rem!important;color:var(--c-tx2)!important}
+
+/* ── CAMPOS ─────────────────────────────────────────────────────── */
+.finp,.add-inp,select,input[type=text],input[type=number],input[type=email],input[type=password],textarea{
+  background:var(--c-tarjeta)!important;color:var(--c-tx)!important;
+  border:1px solid var(--c-borde-def)!important;border-radius:10px!important;
+  min-height:44px!important;padding:.6rem .8rem!important;box-shadow:none!important}
+.finp:focus,.add-inp:focus,select:focus,input:focus,textarea:focus{
+  border-color:var(--c-verde)!important;
+  outline:2px solid rgba(13,61,43,.12)!important;outline-offset:1px!important}
+::placeholder{color:var(--c-tx3)!important;opacity:1}
+
+/* ── BADGES · menos saturados, un color por significado ─────────── */
+.mflag,.status-pill,.contract-pill,.cmp-badge,.cola-evento,.repl-pill,.type-pill{
+  background:var(--c-neu-bg)!important;color:var(--c-neu-tx)!important;
+  border:1px solid rgba(27,42,34,.06)!important;
+  font-size:.79rem!important;font-weight:600!important;
+  padding:.34rem .7rem!important;border-radius:8px!important;
+  letter-spacing:0!important;line-height:1.3!important;text-transform:none!important}
+.status-pill.aplicado,.status-pill.exportado,.mflag.gr,.contract-pill.ok,.cmp-badge.ok{background:var(--c-ok-bg)!important;color:var(--c-ok-tx)!important}
+.status-pill.borrador,.mflag.gd,.contract-pill.warn,.cmp-badge.warn,.cola-evento.critico{background:var(--c-avi-bg)!important;color:var(--c-avi-tx)!important}
+.status-pill.revisado,.type-pill,.contract-pill.event.licencia,.contract-pill.licencia{background:var(--c-inf-bg)!important;color:var(--c-inf-tx)!important}
+.mflag.rd,.contract-pill.bad,.cmp-badge.bad{background:var(--c-cri-bg)!important;color:var(--c-cri-tx)!important}
+.mflag.am{background:var(--c-din-bg)!important;color:var(--c-din-tx)!important;font-weight:700!important}
+
+/* Iconos redondos de la tarjeta: verde suave, no verde oscuro */
+.mov-ico,.mov-card-ico,.exec-ico,.chg-ico,.dash-ico{
+  background:var(--c-verde-suave)!important;color:var(--c-verde-tx)!important;
+  border:1px solid var(--c-borde)!important;box-shadow:none!important}
+
+/* ── BOTONES SECUNDARIOS · contorno, no relleno ─────────────────── */
+.opbtn,.hbtn,.cola-btn,.cola-toggle,.mov-foot button:not(.btn-primary){
+  background:var(--c-tarjeta)!important;color:var(--c-verde-tx)!important;
+  border:1px solid var(--c-borde-def)!important;border-radius:10px!important;
+  min-height:42px!important;font-size:.89rem!important;font-weight:600!important;
+  box-shadow:none!important}
+.opbtn:hover,.cola-btn:hover,.mov-foot button:hover{
+  background:var(--c-verde)!important;color:#fff!important;border-color:var(--c-verde)!important}
+.ftog{background:var(--c-tarjeta)!important;color:var(--c-tx2)!important;
+  border:1px solid var(--c-borde-def)!important;min-height:40px!important;font-size:.88rem!important}
+.ftog.ay{background:var(--c-verde)!important;color:#fff!important;border-color:var(--c-verde)!important}
+.ftog.an{background:var(--c-neutra)!important;color:var(--c-tx2)!important}
+
+/* ── TABLAS ─────────────────────────────────────────────────────── */
+.roster-table tbody tr:nth-child(even),.tbl tbody tr:nth-child(even){background:var(--c-neutra)!important}
+.roster-table tbody tr:hover,.tbl tbody tr:hover{background:var(--c-verde-suave)!important}
+.roster-table td,.tbl td{border-bottom:1px solid var(--c-borde)!important}
+
+/* ── PESTAÑAS · sin bloques verdes de fondo ─────────────────────── */
+.ntab{color:var(--c-tx2)!important;background:transparent!important;font-size:.94rem!important;padding:.75rem 1rem!important}
+.ntab.on{color:var(--c-verde)!important;font-weight:700!important;
+  box-shadow:inset 0 -2.5px 0 var(--c-oro)!important;background:transparent!important}
+.area-tab{background:var(--c-tarjeta)!important;color:var(--c-tx2)!important;border:1px solid var(--c-borde)!important}
+.area-tab.on{background:var(--c-verde)!important;color:#fff!important;border-color:var(--c-verde)!important}
+
+/* ── ACENTOS DORADOS ────────────────────────────────────────────── */
+.cola-fila.es-critica{box-shadow:inset 3px 0 0 var(--c-oro)!important}
+.gold-accent,.hbtn-gold{color:var(--c-oro-tx)!important}
+
+/* ── SEPARADORES · nada de líneas duras ─────────────────────────── */
+hr,.divider,.cola-lista,.mov-foot{border-color:var(--c-borde)!important}
+
+/* ══ CAMPOS DE SUBVENCIÓN · GEN / SEP / PIE ══════════════════════════
+   .si-inp tiene 48px de ancho fijo desde su definición original. La capa
+   general les impuso 44px de alto y .8rem de relleno lateral: el dígito
+   se quedó sin espacio y aparecía cortado ("0" se leía como "C").
+   Estos campos necesitan medidas propias, no las del formulario general. */
+html body #tab-mov .si-inp,
+html body .si-inp{
+  width:64px !important;
+  min-width:64px !important;
+  min-height:40px !important;
+  height:40px !important;
+  padding:.35rem .3rem !important;
+  font-size:1.05rem !important;
+  font-weight:700 !important;
+  color:#16241C !important;
+  -webkit-text-fill-color:#16241C !important;
+  text-align:center !important;
+  line-height:1.1 !important;
+  border:1px solid #D3CCBD !important;
+  border-radius:9px !important;
+  background:#FFFFFF !important;
+  font-variant-numeric:tabular-nums !important;
+  -moz-appearance:textfield;
+}
+/* Las flechitas del campo numérico robaban ancho al dígito */
+html body .si-inp::-webkit-outer-spin-button,
+html body .si-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+html body .si-inp[readonly]{background:#F5F2EC !important;color:#1B2A22 !important;-webkit-text-fill-color:#1B2A22 !important}
+html body #tab-mov .si-grp{
+  background:#FAF8F4 !important;border:1px solid #E8E3D9 !important;
+  border-radius:10px !important;padding:.5rem .65rem !important;
+  gap:.5rem !important;min-width:0 !important}
+html body #tab-mov .si-lbl{
+  font-size:.72rem !important;font-weight:700 !important;
+  letter-spacing:.04em;padding:.22rem .45rem !important;border-radius:6px !important}
+html body #tab-mov .si-lbl.gen{background:#EAF3ED !important;color:#1C5C3C !important}
+html body #tab-mov .si-lbl.sep{background:#FBF3DE !important;color:#7A5A0A !important}
+html body #tab-mov .si-lbl.pie{background:#EBF2F9 !important;color:#2A5A82 !important}
+html body #tab-mov .si-total{
+  font-size:.95rem !important;font-weight:700 !important;
+  color:#1B2A22 !important;background:#F0F5F1 !important;
+  border:1px solid #E8E3D9 !important;border-radius:9px !important;
+  padding:.5rem .8rem !important;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+html body #tab-mov .subv-inline{gap:.65rem !important;flex-wrap:wrap !important;align-items:center !important}
+
+/* ══ NOMBRES DE PERSONAS · máxima prioridad ══════════════════════════
+   Reportados como ilegibles ("blancos sobre el fondo"). En pruebas el
+   color calculado salía oscuro, así que la causa está en alguna regla
+   que no logro reproducir. En vez de seguir persiguiéndola, esta regla
+   se escribe con especificidad alta y color explícito —sin variables—
+   para que gane siempre, venga de donde venga el conflicto.
+   #16241C sobre blanco = 15,6:1. Imposible que se solape con el fondo. */
+html body #tab-mov .mov-card .mov-card-head .mov-meta .mov-name,
+html body #tab-mov .mov-name,
+html body #tab-nom .roster-name,
+html body #tab-nom td.roster-name,
+html body #tab-cmp .cmp-name,
+html body .cola-trabajo .cola-nombre,
+html body .mov-name,
+html body .roster-name,
+html body .cmp-name{
+  color:#16241C !important;
+  -webkit-text-fill-color:#16241C !important;   /* por si algo usa relleno de texto */
+  opacity:1 !important;
+  font-weight:700 !important;
+  text-shadow:none !important;
+  mix-blend-mode:normal !important;
+  filter:none !important;
+}
+/* El contenedor tampoco debe atenuar a sus hijos */
+html body #tab-mov .mov-card-head,
+html body #tab-mov .mov-meta,
+html body #tab-nom .roster-row,
+html body .cola-fila .cola-cuerpo{opacity:1 !important;filter:none !important}
+/* Excepción legítima: una fila marcada como vista sí puede atenuarse,
+   pero mucho menos que antes. */
+html body .cola-fila.es-vista{opacity:.72 !important}
+
+@media(max-width:820px){
+  body{font-size:15.5px}
+  .mov-card-head,.mov-body,.cola-fila{padding:1rem!important}
+  .finp,.add-inp,select,input,textarea,.ftog,.cola-btn{min-height:46px!important}
+}
+[data-theme="dark"] html body .mov-name,
+[data-theme="dark"] html body .roster-name,
+[data-theme="dark"] html body .cmp-name,
+[data-theme="dark"] html body .cola-nombre{
+  color:#F0EBDD !important;-webkit-text-fill-color:#F0EBDD !important}
 </style>
 </head>
 <body>
@@ -2218,18 +2661,10 @@ input,select,textarea{font-size:.95rem!important}
       </div>
     </div>
     <div class="hdr-sep"></div>
-    <select class="period-sel" id="period-sel" onchange="changePeriod(this.value)">
-      <option value="marzo">MARZO 2026</option>
-      <option value="abril">ABRIL 2026</option>
-      <option value="mayo">MAYO 2026</option>
-      <option value="junio">JUNIO 2026</option>
-      <option value="julio" selected>JULIO 2026</option>
-      <option value="agosto">AGOSTO 2026</option>
-      <option value="septiembre">SEPTIEMBRE 2026</option>
-      <option value="octubre">OCTUBRE 2026</option>
-      <option value="noviembre">NOVIEMBRE 2026</option>
-      <option value="diciembre">DICIEMBRE 2026</option>
-    </select>
+    <!-- Opciones generadas desde PERIOD_LABELS (ver poblarSelectorPeriodos).
+         Antes estaban escritas a mano con las claves antiguas: al cambiar el
+         modelo, el desplegable quedó desincronizado y no marcaba el mes. -->
+    <select class="period-sel" id="period-sel" onchange="changePeriod(this.value)"></select>
     <button class="hbtn hbtn-lock" id="period-lock-btn" onclick="closePeriodAndAdvance()" title="Cerrar el mes actual y avanzar al siguiente">🔒 Cerrar mes</button>
     <div class="hdr-acts">
       <span class="sync-pill" id="sync-pill"><span class="sync-dot off" id="sync-dot"></span><span id="sync-label">Sin sesión</span></span>
@@ -2873,7 +3308,9 @@ async function cmvResolveStartupPeriod(){
   rows.forEach(row=>{
     const cp=row?.closed_periods||{};
     Object.entries(cp).forEach(([key,val])=>{
-      if(resolvedClosed[key]===undefined) resolvedClosed[key]=!!val?.closed;
+      // Las claves de cierre pueden venir en formato antiguo.
+      const k=normPeriod(key);
+      if(resolvedClosed[k]===undefined) resolvedClosed[k]=!!val?.closed;
     });
   });
 
@@ -3069,12 +3506,28 @@ async function cmvSaveRemoteStateForPeriod(periodKey=activePeriod){
   CMV_AUTH.lastSavedSignatures[periodKey]=signature;
   CMV_AUTH.lastRemoteSaveAt=Date.now();cmvSetSyncStatus('Guardado en nube','ok');
 }
+// Nombres posibles de un mismo período: el canónico ('2026-08') y el
+// antiguo ('agosto'). Mientras la base no esté migrada, hay que preguntar
+// por ambos o el panel abre vacío teniendo los datos ahí.
+function periodAliases(k){
+  const canon=normPeriod(k);
+  const [a,m]=String(canon).split('-').map(Number);
+  const legado=(a===PERIOD_ANIO_INICIO&&m>=1&&m<=12)?MES_NOMBRES[m-1]:null;
+  return legado?[canon,legado]:[canon];
+}
 async function cmvFetchExactPeriod(targetPeriod){
-  return cmvSupabase.from('cmv_panel_state')
+  const alias=periodAliases(targetPeriod);
+  const {data,error}=await cmvSupabase.from('cmv_panel_state')
     .select('period,payload,updated_at,updated_by')
     .eq('school_id',SUPABASE_CONFIG.schoolId)
-    .eq('period',targetPeriod)
-    .maybeSingle();
+    .in('period',alias)
+    .order('updated_at',{ascending:false})
+    .limit(2);
+  if(error)return {data:null,error};
+  const filas=Array.isArray(data)?data:[];
+  // Si existieran las dos, manda la canónica.
+  const fila=filas.find(r=>r.period===alias[0])||filas[0]||null;
+  return {data:fila,error:null};
 }
 async function cmvFetchLegacyPeriod(targetPeriod){
   // Compatibilidad puntual con bases antiguas que guardaron un mes dentro del payload de otra fila.
@@ -3084,14 +3537,19 @@ async function cmvFetchLegacyPeriod(targetPeriod){
     .order('updated_at',{ascending:false})
     .limit(12);
   if(error||!Array.isArray(data))return {data:null,error};
-  const candidates=data.filter(r=>r?.payload && (r.period===targetPeriod || r.payload?.periodMovements?.[targetPeriod] || r.payload?.periodBaseData?.[targetPeriod] || r.payload?.hist?.[targetPeriod]));
+  // El payload guardado puede indexar el mes con la clave antigua.
+  const alias=periodAliases(targetPeriod);
+  const tiene=(o)=>o&&alias.some(k=>o[k]);
+  const candidates=data.filter(r=>r?.payload && (alias.includes(r.period) || tiene(r.payload?.periodMovements) || tiene(r.payload?.periodBaseData) || tiene(r.payload?.hist)));
   const score=(r)=>{
     const p=r.payload||{};let value=0;
-    if(r.period===targetPeriod)value+=1000;
-    value+=(p.periodMovements?.[targetPeriod]?.length||0)*10;
-    if(p.periodBaseData?.[targetPeriod])value+=4;
-    if(p.hist?.[targetPeriod])value+=3;
-    if(p.closedPeriods?.[targetPeriod])value+=2;
+    const al=periodAliases(targetPeriod);
+    const get=(o)=>{ if(!o)return null; for(const k of al){ if(o[k])return o[k]; } return null; };
+    if(al.includes(r.period))value+=1000;
+    value+=((get(p.periodMovements)||[]).length||0)*10;
+    if(get(p.periodBaseData))value+=4;
+    if(get(p.hist))value+=3;
+    if(get(p.closedPeriods))value+=2;
     return value;
   };
   return {data:candidates.sort((a,b)=>score(b)-score(a)||String(b.updated_at||'').localeCompare(String(a.updated_at||'')))[0]||null,error:null};
@@ -3607,8 +4065,13 @@ function restoreState(s,opts={}){
   // entrar. Nada se pierde y no hace falta migrar para poder abrirlos.
   if(s&&typeof s==='object'){
     if(s.activePeriod)s.activePeriod=normPeriod(s.activePeriod);
-    if(s.periodMovements)s.periodMovements=normPeriodMap(s.periodMovements);
-    if(s.hist)s.hist=normPeriodMap(s.hist);
+    // TODOS los mapas indexados por período. Faltaban cinco: entre ellos
+    // periodBaseData, que es la línea base con la que el Comparador mide
+    // los cambios. Sin normalizar, la base de julio quedaba vacía y los 57
+    // funcionarios aparecían como "Nuevo funcionario".
+    ['periodMovements','periodBaseData','hist','periodBoardNotes',
+     'egresoRegistry','comparatorReviews','closedPeriods']
+      .forEach(k=>{ if(s[k])s[k]=normPeriodMap(s[k]); });
     if(Array.isArray(s.audit))s.audit.forEach(a=>{if(a&&a.periodo)a.periodo=normPeriod(a.periodo);});
     if(Array.isArray(s.movements))s.movements.forEach(m=>{if(m&&m.periodKey)m.periodKey=normPeriod(m.periodKey);});
   }
@@ -5252,7 +5715,7 @@ function updateDashboard(){
   // -> el MutationObserver de esa zona llama a applyDashboardMockup ->
   // que volvía a entrar aquí. Realimentación infinita (980 mutaciones/s).
   // El cerrojo garantiza que el repintado nunca reentre en sí mismo.
-  try{renderColaTrabajo();aplicarModoDashboard()}catch(e){}
+  try{poblarSelectorPeriodos();renderColaTrabajo();aplicarModoDashboard()}catch(e){}
   if(!window.__cmvDashBusy){
     window.__cmvDashBusy=true;
     try{
@@ -5514,6 +5977,16 @@ function colaContenedor(){
 // resultó esencial— se OCULTAN, y basta un clic para recuperarlos. Si en un
 // mes nadie los echa de menos, ahí sí se borran de verdad.
 let DASH_ESENCIAL=prefLeer('dash-esencial',true);
+// Llena el desplegable de períodos desde el modelo y marca el activo.
+// Se regenera sólo si cambió, para no repintar de más.
+function poblarSelectorPeriodos(){
+  const sel=document.getElementById('period-sel');
+  if(!sel)return;
+  const html=PERIOD_ORDER.map(k=>`<option value="${k}">${(PERIOD_LABELS[k]||k).toUpperCase()}</option>`).join('');
+  if(sel.dataset.lastHtml!==html){ sel.innerHTML=html; sel.dataset.lastHtml=html; }
+  const actual=normPeriod(activePeriod);
+  if(sel.value!==actual)sel.value=actual;
+}
 function aplicarModoDashboard(){
   const dash=document.getElementById('tab-dash');
   if(!dash)return;
@@ -8836,7 +9309,7 @@ function showToast(msg){const t=document.getElementById('toast');t.textContent=m
   },true);
   window.addEventListener('resize',()=>{ if(CMVDate.isOpen())CMVDate.place(); });
   window.addEventListener('scroll',()=>{ if(CMVDate.isOpen())CMVDate.place(); },true);
-  console.info("[CMV] build v17 periodos-canonicos · 19-08-2026");
+  console.info("[CMV] build v22 subvencion-legible · 20-08-2026");
 })();
 ensurePeriodWorkspace();
 populateDatalist();
